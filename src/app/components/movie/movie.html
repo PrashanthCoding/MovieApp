@@ -1,0 +1,19 @@
+<header>
+  <a href="#"><h1>Movies</h1></a>
+
+  <form (submit)="searchMovies(); $event.preventDefault()">
+    <input type="text" [(ngModel)]="searchText" name="search" placeholder="Search" class="search" />
+  </form>
+</header>
+
+<!-- ✅ DEBUG LINE -->
+<p style="color: white">Total Movies: {{ movies.length }}</p>
+
+<main>
+  <div *ngFor="let movie of movies">
+    <!-- ✅ FIX: check poster_path -->
+    <img *ngIf="movie.poster_path" [src]="getImage(movie.poster_path)" alt="movie" />
+
+    <h2>{{ movie.title }}</h2>
+  </div>
+</main>
